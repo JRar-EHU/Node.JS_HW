@@ -1,4 +1,5 @@
 import express, { type Request, type Response, type NextFunction } from 'express';
+import {fetchRandomJoke} from "./joke.ts";
 
 const TOKEN = 'secret-token';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -45,6 +46,10 @@ export function createExpressApp() {
 
     app.use(express.json());
     app.use(logger);
+
+    app.get('/', async (_req, res) => {
+        res.json(await fetchRandomJoke());
+    });
 
     app.get('/public/info', (_req, res) => {
         res.json({ info: 'public endpoint' });
